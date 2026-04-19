@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Volo.Abp.DistributedLocking.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="P:Volo.Abp.DistributedLocking.AbpDistributedLockOptions.KeyPrefix">
+            <summary>
+            DistributedLock key prefix.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.DistributedLocking.IAbpDistributedLock.TryAcquireAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)">
+            <summary>
+            Tries to acquire a named lock.
+            Returns a disposable object to release the lock.
+            It is suggested to use this method within a using block. 
+            Returns null if the lock could not be handled.
+            </summary>
+            <param name="name">The name of the lock</param>
+            <param name="timeout">How long to wait before giving up on the acquisition attempt. Defaults to 0</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="T:Volo.Abp.DistributedLocking.NullAbpDistributedLock">
+            <summary>
+            This implementation of <see cref="T:Volo.Abp.DistributedLocking.IAbpDistributedLock"/> does not provide any distributed locking functionality.
+            Useful in scenarios where distributed locking is not required or during testing.
+            </summary>
+        </member>
+    </members>
+</doc>

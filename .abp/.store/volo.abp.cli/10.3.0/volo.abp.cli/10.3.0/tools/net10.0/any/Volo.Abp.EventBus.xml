@@ -1,0 +1,362 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Volo.Abp.EventBus</name>
+    </assembly>
+    <members>
+        <member name="T:Volo.Abp.EventBus.ActionEventHandler`1">
+            <summary>
+            This event handler is an adapter to be able to use an action as <see cref="T:Volo.Abp.EventBus.ILocalEventHandler`1"/> implementation.
+            </summary>
+            <typeparam name="TEvent">Event type</typeparam>
+        </member>
+        <member name="P:Volo.Abp.EventBus.ActionEventHandler`1.Action">
+            <summary>
+            Function to handle the event.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.EventBus.ActionEventHandler`1.#ctor(System.Func{`0,System.Threading.Tasks.Task})">
+            <summary>
+            Creates a new instance of <see cref="T:Volo.Abp.EventBus.ActionEventHandler`1"/>.
+            </summary>
+            <param name="handler">Action to handle the event</param>
+        </member>
+        <member name="M:Volo.Abp.EventBus.ActionEventHandler`1.HandleEventAsync(`0)">
+            <summary>
+            Handles the event.
+            </summary>
+            <param name="eventData"></param>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.CleanOldEventTimeIntervalSpan">
+            <summary>
+            Default: 6 hours
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.InboxWaitingEventMaxCount">
+            <summary>
+            Default: 1000
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.InboxProcessorFilter">
+            <summary>
+            Default: null, means all events
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.OutboxWaitingEventMaxCount">
+            <summary>
+            Default: 1000
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.OutboxProcessorFilter">
+            <summary>
+            Default: null, means all events
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.PeriodTimeSpan">
+            <summary>
+            Period time of <see cref="T:Volo.Abp.EventBus.Distributed.InboxProcessor"/> and <see cref="T:Volo.Abp.EventBus.Distributed.OutboxSender"/>
+            Default: 2 seconds
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.InboxProcessorFailurePolicy">
+            <summary>
+            Default: <see cref="F:Volo.Abp.EventBus.Distributed.InboxProcessorFailurePolicy.Retry"/>
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.InboxProcessorMaxRetryCount">
+            <summary>
+            Default: 10
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.InboxProcessorRetryBackoffFactor">
+            <summary>
+            Default value is 10
+            The initial retry delay factor (double) when `InboxProcessorFailurePolicy` is `RetryLater`.
+            The delay is calculated as: `delay = InboxProcessorRetryBackoffFactor × 2^retryCount`
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.DistributedLockWaitDuration">
+            <summary>
+            Default: 15 seconds
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.WaitTimeToDeleteProcessedInboxEvents">
+            <summary>
+            Default: 2 hours
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Distributed.AbpEventBusBoxesOptions.BatchPublishOutboxEvents">
+            <summary>
+            Default: true
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.DistributedEventBusBase.Subscribe``1(Volo.Abp.EventBus.Distributed.IDistributedEventHandler{``0})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.DistributedEventBusBase.Subscribe(System.String,Volo.Abp.EventBus.Distributed.IDistributedEventHandler{Volo.Abp.EventBus.DynamicEventData})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.DistributedEventBusBase.PublishAsync(System.Type,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.DistributedEventBusBase.PublishAsync``1(``0,System.Boolean,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.DistributedEventBusBase.PublishAsync(System.Type,System.Object,System.Boolean,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.DistributedEventBusBase.PublishAsync(System.String,System.Object,System.Boolean,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:Volo.Abp.EventBus.Distributed.InboxProcessorFailurePolicy.Retry">
+            <summary>
+            Default behavior, retry the following event in next period time.
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.EventBus.Distributed.InboxProcessorFailurePolicy.RetryLater">
+            <summary>
+            Skip the failed event and retry it after a delay. 
+            The delay doubles with each retry, starting from the configured InboxProcessorRetryBackoffFactor 
+            (e.g., 10, 20, 40, 80 seconds, etc.). 
+            The event is discarded if it still fails after reaching the maximum retry count.
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.EventBus.Distributed.InboxProcessorFailurePolicy.Discard">
+            <summary>
+            Skip the event and do not retry it.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.Subscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.Subscribe(System.Type,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.UnsubscribeAll(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.UnsubscribeAll(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.PublishAsync(System.Type,System.Object,System.Boolean,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.PublishAsync(System.String,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.LocalDistributedEventBus.PublishAsync(System.String,System.Object,System.Boolean,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.PublishAsync(System.String,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.Subscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.Subscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.Subscribe(System.String,Volo.Abp.EventBus.Distributed.IDistributedEventHandler{Volo.Abp.EventBus.DynamicEventData})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.UnsubscribeAll(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Distributed.NullDistributedEventBus.PublishAsync(System.String,System.Object,System.Boolean,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Subscribe``1(System.Func{``0,System.Threading.Tasks.Task})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Subscribe``2">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Subscribe(System.Type,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Subscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Subscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Subscribe``1(Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Unsubscribe``1(Volo.Abp.EventBus.ILocalEventHandler{``0})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Unsubscribe``1(Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.UnsubscribeAll``1">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.UnsubscribeAll(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.UnsubscribeAll(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.PublishAsync``1(``0,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.PublishAsync(System.Type,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.EventBusBase.PublishAsync(System.String,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Volo.Abp.EventBus.EventHandlerFactoryUnregistrar">
+            <summary>
+            Used to unregister a <see cref="T:Volo.Abp.EventBus.IEventHandlerFactory"/> on <see cref="M:Volo.Abp.EventBus.EventHandlerFactoryUnregistrar.Dispose"/> method.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.EventBus.DynamicEventHandlerFactoryUnregistrar">
+            <summary>
+            Used to unregister an <see cref="T:Volo.Abp.EventBus.IEventHandlerFactory"/> for a string-based event name on <see cref="M:System.IDisposable.Dispose"/> method.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.EventBus.IocEventHandlerFactory">
+            <summary>
+            This <see cref="T:Volo.Abp.EventBus.IEventHandlerFactory"/> implementation is used to get/release
+            handlers using Ioc.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.EventBus.IocEventHandlerFactory.GetHandler">
+            <summary>
+            Resolves handler object from Ioc container.
+            </summary>
+            <returns>Resolved handler object</returns>
+        </member>
+        <member name="T:Volo.Abp.EventBus.Local.LocalEventBus">
+            <summary>
+            Implements EventBus as Singleton pattern.
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.EventBus.Local.LocalEventBus.Logger">
+            <summary>
+            Reference to the Logger.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Subscribe``1(Volo.Abp.EventBus.ILocalEventHandler{``0})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Subscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Subscribe(System.Type,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Unsubscribe``1(System.Func{``0,System.Threading.Tasks.Task})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Unsubscribe(System.Type,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Unsubscribe(System.Type,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.UnsubscribeAll(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.UnsubscribeAll(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.PublishAsync(System.String,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.LocalEventBus.GetDynamicEventHandlerFactories(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.PublishAsync(System.String,System.Object,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.GetDynamicEventHandlerFactories(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.Subscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.Subscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandlerFactory)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.Unsubscribe(System.String,Volo.Abp.EventBus.IEventHandler)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Volo.Abp.EventBus.Local.NullLocalEventBus.UnsubscribeAll(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Volo.Abp.EventBus.SingleInstanceHandlerFactory">
+            <summary>
+            This <see cref="T:Volo.Abp.EventBus.IEventHandlerFactory"/> implementation is used to handle events
+            by a single instance object. 
+            </summary>
+            <remarks>
+            This class always gets the same single instance of handler.
+            </remarks>
+        </member>
+        <member name="P:Volo.Abp.EventBus.SingleInstanceHandlerFactory.HandlerInstance">
+            <summary>
+            The event handler instance.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.EventBus.SingleInstanceHandlerFactory.#ctor(Volo.Abp.EventBus.IEventHandler)">
+            <summary>
+            
+            </summary>
+            <param name="handler"></param>
+        </member>
+        <member name="T:Volo.Abp.EventBus.TransientEventHandlerFactory`1">
+            <summary>
+            This <see cref="T:Volo.Abp.EventBus.IEventHandlerFactory"/> implementation is used to handle events
+            by a transient instance object. 
+            </summary>
+            <remarks>
+            This class always creates a new transient instance of the handler type.
+            </remarks>
+        </member>
+        <member name="T:Volo.Abp.EventBus.TransientEventHandlerFactory">
+            <summary>
+            This <see cref="T:Volo.Abp.EventBus.IEventHandlerFactory"/> implementation is used to handle events
+            by a transient instance object. 
+            </summary>
+            <remarks>
+            This class always creates a new transient instance of the handler type.
+            </remarks>
+        </member>
+        <member name="M:Volo.Abp.EventBus.TransientEventHandlerFactory.GetHandler">
+            <summary>
+            Creates a new instance of the handler object.
+            </summary>
+            <returns>The handler object</returns>
+        </member>
+    </members>
+</doc>

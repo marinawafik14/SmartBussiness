@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Volo.Abp.Cli</id>
+    <version>10.3.0</version>
+    <authors>Volo.Abp.Cli</authors>
+    <license type="expression">LGPL-3.0-only</license>
+    <licenseUrl>https://licenses.nuget.org/LGPL-3.0-only</licenseUrl>
+    <readme>NuGet.md</readme>
+    <projectUrl>https://abp.io/</projectUrl>
+    <iconUrl>https://abp.io/assets/abp_nupkg.png</iconUrl>
+    <description>Package Description</description>
+    <tags>aspnetcore boilerplate framework web best-practices angular maui blazor mvc csharp webapp</tags>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+    <repository type="git" url="https://github.com/abpframework/abp/" commit="8f27d2a00838078d4bd0dfc7a77f5d8a94f33231" />
+  </metadata>
+</package>

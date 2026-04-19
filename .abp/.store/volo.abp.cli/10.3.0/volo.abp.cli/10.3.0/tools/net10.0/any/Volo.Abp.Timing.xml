@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Volo.Abp.Timing</name>
+    </assembly>
+    <members>
+        <member name="P:Volo.Abp.Timing.AbpClockOptions.Kind">
+            <summary>
+            Default: <see cref="F:System.DateTimeKind.Unspecified"/>
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Timing.Clock.Normalize(System.DateTime)">
+            <summary>
+            Normalizes given <see cref="T:System.DateTime"/>.
+            </summary>
+            <param name="dateTime">DateTime to be normalized.</param>
+            <returns>Normalized DateTime</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.Clock.ConvertToUserTime(System.DateTime)">
+            <summary>
+            Converts given UTC <see cref="T:System.DateTime"/> to user's time zone.
+            </summary>
+            <param name="utcDateTime">DateTime to be normalized.</param>
+            <returns>Converted DateTime</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.Clock.ConvertToUserTime(System.DateTimeOffset)">
+            <summary>
+            Converts given <see cref="T:System.DateTimeOffset"/> to user's time zone.
+            </summary>
+            <param name="dateTimeOffset">DateTimeOffset to be normalized.</param>
+            <returns>Converted DateTimeOffset</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.Clock.ConvertToUtc(System.DateTime)">
+            <summary>
+            Converts given <see cref="T:System.DateTime"/> to UTC if the given time is not UTC and the current clock provider supports multiple time zones.
+            </summary>
+            <param name="dateTime">DateTime to be normalized.</param>
+            <returns>Converted DateTime</returns>
+        </member>
+        <member name="P:Volo.Abp.Timing.IClock.Now">
+            <summary>
+            Gets Now.
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Timing.IClock.Kind">
+            <summary>
+            Gets kind.
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Timing.IClock.SupportsMultipleTimezone">
+            <summary>
+            Is that provider supports multiple time zone.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Timing.IClock.Normalize(System.DateTime)">
+            <summary>
+            Normalizes given <see cref="T:System.DateTime"/>.
+            </summary>
+            <param name="dateTime">DateTime to be normalized.</param>
+            <returns>Normalized DateTime</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.IClock.ConvertToUserTime(System.DateTime)">
+            <summary>
+            Converts given UTC <see cref="T:System.DateTime"/> to user's time zone.
+            </summary>
+            <param name="utcDateTime">DateTime to be normalized.</param>
+            <returns>Converted DateTime</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.IClock.ConvertToUserTime(System.DateTimeOffset)">
+            <summary>
+            Converts given <see cref="T:System.DateTimeOffset"/> to user's time zone.
+            </summary>
+            <param name="dateTimeOffset">DateTimeOffset to be normalized.</param>
+            <returns>Converted DateTimeOffset</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.IClock.ConvertToUtc(System.DateTime)">
+            <summary>
+            Converts given <see cref="T:System.DateTime"/> to UTC if the given time is not UTC and the current clock provider supports multiple time zones.
+            </summary>
+            <param name="dateTime">DateTime to be normalized.</param>
+            <returns>Converted DateTime</returns>
+        </member>
+        <member name="M:Volo.Abp.Timing.TimeZoneHelper.GetTimezones(System.Collections.Generic.List{Volo.Abp.NameValue})">
+            <summary>
+            Returns timezone list ordered by display name, enriched with UTC offset, filtering out invalid ids.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Timing.TimeZoneHelper.TryCreateNameValueWithOffset(Volo.Abp.NameValue)">
+            <summary>
+            Builds a <see cref="T:Volo.Abp.NameValue"/> with the original timezone ID in <c>Value</c> and a display name that includes
+            the UTC offset in the <c>Name</c> property; returns null if the id is not found.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Timing.TimeZoneHelper.GetTimezoneOffset(System.TimeZoneInfo)">
+            <summary>
+            Formats the base UTC offset as "+hh:mm" or "-hh:mm" for display purposes.
+            </summary>
+        </member>
+    </members>
+</doc>

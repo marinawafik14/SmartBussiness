@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Volo.Abp.Cli.Core</name>
+    </assembly>
+    <members>
+        <member name="P:Volo.Abp.Cli.AbpCliOptions.CacheTemplates">
+            <summary>
+            Default value: true.
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.AbpCliOptions.ToolName">
+            <summary>
+            Default value: "CLI".
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Build.DefaultChangedProjectFinder.FindAllProjects(Volo.Abp.Cli.Build.DotNetProjectBuildConfig)">
+            <summary>
+            Returns list of projects in a repository and its depending repositories sorted by dependencies
+            </summary>
+            <param name="buildConfig"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Volo.Abp.Cli.Build.GitRepository">
+            <summary>
+            Represents a source code repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepository.Name">
+            <summary>
+            Name of the repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepository.BranchName">
+            <summary>
+            Branch of the repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepository.RootPath">
+            <summary>
+            Root path of the repository which contains .git folder
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepositoryBuildStatus.RepositoryName">
+            <summary>
+            Name of the repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepositoryBuildStatus.BranchName">
+            <summary>
+            Branch of the repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepositoryBuildStatus.CommitId">
+            <summary>
+            Last succeeded commitId of the repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepositoryBuildStatus.SucceedProjects">
+            <summary>
+            Build succeeded projects of this repository
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.Cli.Build.GitRepositoryBuildStatus.DependingRepositories">
+            <summary>
+            Build status of depending repositories
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.Cli.Commands.Services.IMcpLogger">
+            <summary>
+            Logger interface for MCP operations.
+            Writes detailed logs to file and critical messages (Warning/Error) to stderr.
+            Log level is controlled via ABP_MCP_LOG_LEVEL environment variable.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Commands.Services.IMcpLogger.Debug(System.String,System.String)">
+            <summary>
+            Logs a debug message. Only written to file when log level is Debug.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Commands.Services.IMcpLogger.Info(System.String,System.String)">
+            <summary>
+            Logs an informational message. Written to file when log level is Debug or Info.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Commands.Services.IMcpLogger.Warning(System.String,System.String)">
+            <summary>
+            Logs a warning message. Written to file and stderr.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Commands.Services.IMcpLogger.Error(System.String,System.String)">
+            <summary>
+            Logs an error message. Written to file and stderr.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Commands.Services.IMcpLogger.Error(System.String,System.String,System.Exception)">
+            <summary>
+            Logs an error message with exception details. Written to file and stderr.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.Cli.Commands.Services.McpLogger">
+            <summary>
+            MCP logger implementation that writes to both file (via Serilog) and stderr.
+            - All logs at or above the configured level are written to file via ILogger
+            - Warning and Error logs are also written to stderr
+            - Log level is controlled via ABP_MCP_LOG_LEVEL environment variable
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.Cli.Commands.Services.McpLogLevel">
+            <summary>
+            Log levels for MCP logging.
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.App.AppNoLayersProTemplate.TemplateName">
+            <summary>
+            "app-nolayers-pro".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.App.AppNoLayersTemplate.TemplateName">
+            <summary>
+            "app-nolayers".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.App.AppProTemplate.TemplateName">
+            <summary>
+            "app-pro".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.App.AppTemplate.TemplateName">
+            <summary>
+            "app".
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.ProjectBuilding.Templates.App.AppTemplateChangeConsoleTestClientPortSettingsStep.#ctor(System.String,System.String)">
+            <param name="remoteServicePort"></param>
+            <param name="authServerPort">Assumed same as the <paramref name="remoteServicePort"/> if leaved as null.</param>
+        </member>
+        <member name="M:Volo.Abp.Cli.ProjectBuilding.Templates.App.AppTemplateChangeDbMigratorPortSettingsStep.#ctor(System.String)">
+            <param name="authServerPort"></param>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.Console.ConsoleTemplate.TemplateName">
+            <summary>
+            "console".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.Maui.MauiTemplate.TemplateName">
+            <summary>
+            "maui".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.Microservice.MicroserviceProTemplate.TemplateName">
+            <summary>
+            "microservice-pro".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.Microservice.MicroserviceServiceProTemplate.TemplateName">
+            <summary>
+            "microservice-service-pro".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.MvcModule.ModuleProTemplate.TemplateName">
+            <summary>
+            "module".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.MvcModule.ModuleTemplate.TemplateName">
+            <summary>
+            "module".
+            </summary>
+        </member>
+        <member name="F:Volo.Abp.Cli.ProjectBuilding.Templates.Wpf.WpfTemplate.TemplateName">
+            <summary>
+            "wpf".
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.Cli.Utils.GlobalToolHelper.IsGlobalToolInstalled(System.String)">
+            <summary>
+            Checks whether the tool is installed or not.
+            </summary>
+            <param name="toolCommandName">Eg: For AbpSuite tool it's "abp-suite", for ABP CLI tool it's "abp"</param>
+        </member>
+    </members>
+</doc>

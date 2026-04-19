@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Volo.Abp.BackgroundWorkers</name>
+    </assembly>
+    <members>
+        <member name="P:Volo.Abp.BackgroundWorkers.AbpBackgroundWorkerOptions.IsEnabled">
+            <summary>
+            Default: true.
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.BackgroundWorkers.AsyncPeriodicBackgroundWorkerBase.CronExpression">
+            <summary>
+             CronExpression has high priority over Period.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.BackgroundWorkers.BackgroundWorkerBase">
+            <summary>
+            Base class that can be used to implement <see cref="T:Volo.Abp.BackgroundWorkers.IBackgroundWorker"/>.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.BackgroundWorkers.BackgroundWorkerManager">
+            <summary>
+            Implements <see cref="T:Volo.Abp.BackgroundWorkers.IBackgroundWorkerManager"/>.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.BackgroundWorkerManager.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Volo.Abp.BackgroundWorkers.BackgroundWorkerManager"/> class.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.DynamicBackgroundWorkerManagerExtensions.AddAsync(Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager,System.String,Volo.Abp.BackgroundWorkers.DynamicBackgroundWorkerHandler,System.Threading.CancellationToken)">
+            <summary>
+            Adds a dynamic worker with the default schedule (<see cref="F:Volo.Abp.BackgroundWorkers.DynamicBackgroundWorkerSchedule.DefaultPeriod"/>).
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.BackgroundWorkers.IBackgroundWorker">
+            <summary>
+            Interface for a worker (thread) that runs on background to perform some tasks.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.BackgroundWorkers.IBackgroundWorkerManager">
+            <summary>
+            Used to manage background workers.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.IBackgroundWorkerManager.AddAsync(Volo.Abp.BackgroundWorkers.IBackgroundWorker,System.Threading.CancellationToken)">
+            <summary>
+            Adds a new worker. Starts the worker immediately if <see cref="T:Volo.Abp.BackgroundWorkers.IBackgroundWorkerManager"/> has started.
+            </summary>
+            <param name="worker">
+            The worker. It should be resolved from IOC.
+            </param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="T:Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager">
+            <summary>
+            Manages dynamic background workers that are registered at runtime
+            without requiring a strongly-typed worker class.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager.AddAsync(System.String,Volo.Abp.BackgroundWorkers.DynamicBackgroundWorkerSchedule,Volo.Abp.BackgroundWorkers.DynamicBackgroundWorkerHandler,System.Threading.CancellationToken)">
+            <summary>
+            Adds a dynamic worker by name, schedule and handler.
+            If a worker with the same name already exists, it will be replaced.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager.RemoveAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Removes a previously added dynamic worker by name.
+            Always attempts to remove both the in-memory handler and any persistent scheduling record
+            (Hangfire RecurringJob or Quartz job), regardless of current in-memory state.
+            Returns true if the handler was registered in memory at the time of the call, or if
+            the persistent scheduling record was found and deleted (provider-dependent).
+            May return false after an application restart even if a persistent record was cleaned up,
+            when the provider cannot report whether a persistent record existed (e.g. Hangfire).
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager.UpdateScheduleAsync(System.String,Volo.Abp.BackgroundWorkers.DynamicBackgroundWorkerSchedule,System.Threading.CancellationToken)">
+            <summary>
+            Updates the schedule of a previously added dynamic worker.
+            Returns true if the worker was found and updated; false otherwise.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager.IsRegistered(System.String)">
+            <summary>
+            Checks whether a dynamic worker with the given name is registered.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.IDynamicBackgroundWorkerManager.StopAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Stops all dynamic workers and releases resources.
+            Called during application shutdown.
+            </summary>
+        </member>
+        <member name="T:Volo.Abp.BackgroundWorkers.PeriodicBackgroundWorkerBase">
+            <summary>
+            Extends <see cref="T:Volo.Abp.BackgroundWorkers.BackgroundWorkerBase"/> to add a periodic running Timer.
+            </summary>
+        </member>
+        <member name="P:Volo.Abp.BackgroundWorkers.PeriodicBackgroundWorkerBase.CronExpression">
+            <summary>
+             CronExpression has high priority over Period.
+            </summary>
+        </member>
+        <member name="M:Volo.Abp.BackgroundWorkers.PeriodicBackgroundWorkerBase.DoWork(Volo.Abp.BackgroundWorkers.PeriodicBackgroundWorkerContext)">
+            <summary>
+            Periodic works should be done by implementing this method.
+            </summary>
+        </member>
+    </members>
+</doc>
