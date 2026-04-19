@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartBusiness.Application.Contracts/SmartBusiness.Application.Contracts.csproj" />
+    <Project Path="src/SmartBusiness.Application/SmartBusiness.Application.csproj" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <Project Path="src/SmartBusiness.DbMigrator/SmartBusiness.DbMigrator.csproj" />
+    <Project Path="src/SmartBusiness.Domain.Shared/SmartBusiness.Domain.Shared.csproj" />
+    <Project Path="src/SmartBusiness.Domain/SmartBusiness.Domain.csproj" />
+    <Project Path="src/SmartBusiness.EntityFrameworkCore/SmartBusiness.EntityFrameworkCore.csproj" />
+    <Project Path="src/SmartBusiness.HttpApi.Client/SmartBusiness.HttpApi.Client.csproj" />
+    
+    <Project Path="src/SmartBusiness.HttpApi.Host/SmartBusiness.HttpApi.Host.csproj" />
+    <Project Path="src/SmartBusiness.HttpApi/SmartBusiness.HttpApi.csproj" />
+    
+    
+    
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/SmartBusiness.Application.Tests/SmartBusiness.Application.Tests.csproj" />
+    <Project Path="test/SmartBusiness.Domain.Tests/SmartBusiness.Domain.Tests.csproj" />
+    <Project Path="test/SmartBusiness.EntityFrameworkCore.Tests/SmartBusiness.EntityFrameworkCore.Tests.csproj" />
+    <Project Path="test/SmartBusiness.HttpApi.Client.ConsoleTestApp/SmartBusiness.HttpApi.Client.ConsoleTestApp.csproj" />
+    
+    <Project Path="test/SmartBusiness.TestBase/SmartBusiness.TestBase.csproj" />
+    
+  </Folder>
+</Solution>
