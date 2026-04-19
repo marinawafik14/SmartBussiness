@@ -15,6 +15,21 @@ function configureRoutes(routesService: RoutesService) {
         order: 1,
         layout: eLayoutType.application,
       },
+      {
+ path: '/employees',
+        name: 'Employees',
+        iconClass: 'fas fa-users',
+        order: 2,
+        layout: eLayoutType.application,
+
+      },
+       {
+        path: '/tasks',
+        name: 'Tasks',
+        iconClass: 'fas fa-list-check',
+        order: 3,
+        layout: eLayoutType.application,
+      },
     ]);
   };
 }

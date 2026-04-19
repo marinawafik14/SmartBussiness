@@ -24,4 +24,12 @@ export const appRoutes: Routes = [
     loadChildren: () =>
       import('@abp/ng.setting-management').then(m => m.createRoutes()),
   },
+  {
+    path :'tasks' ,
+    loadChildren: () => import('./tasks/tasks.Routes').then(m => m.tasksRoutes),
+  },
+  {
+    path :'employees' ,
+    loadChildren: () => import('./employees/employees.Routes').then(m => m.employeesRoutes),
+  }
 ];
