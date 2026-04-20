@@ -1,9 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using SmartBusiness.Entities.Employees;
+using SmartBusiness.Entities.Tasks;
+using System.Threading.Tasks;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.Data;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.EntityFrameworkCore;
+using Volo.Abp.EntityFrameworkCore.Modeling;
 using Volo.Abp.FeatureManagement.EntityFrameworkCore;
 using Volo.Abp.Identity;
 using Volo.Abp.Identity.EntityFrameworkCore;
@@ -49,6 +53,10 @@ public class SmartBusinessDbContext :
     public DbSet<IdentitySession> Sessions { get; set; }
     // Tenant Management
     public DbSet<Tenant> Tenants { get; set; }
+    public DbSet<Employee> Employees { get; set; }
+    public DbSet<TaskItem> Tasks { get; set; }
+
+
     public DbSet<TenantConnectionString> TenantConnectionStrings { get; set; }
 
     #endregion
@@ -82,5 +90,24 @@ public class SmartBusinessDbContext :
         //    b.ConfigureByConvention(); //auto configure for the base class props
         //    //...
         //});
+        builder.Entity<Employee>(b =>
+        {
+            b.ToTable("Employees");
+            b.ConfigureByConvention();
+            b.Property(n => n.Name).IsRequired();
+            b.Property(e => e.Email).HasMaxLength(150);
+
+        });
+
+        builder.Entity<TaskItem>(b =>
+        {
+            b.ToTable("Tasks");
+            b.ConfigureByConvention();
+
+        });
+
     }
+
 }
+    
+

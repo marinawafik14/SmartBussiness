@@ -25,5 +25,13 @@ public class SmartBusinessApplicationModule : AbpModule
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
         context.Services.AddMapperlyObjectMapper<SmartBusinessApplicationModule>();
+
+        //Configure<AbpMapperOptions>(options =>
+        //{
+        //    options.AddProfile<SmartBusinessEmployeeMapper>();
+          
+           
+        //});
     }
+
 }

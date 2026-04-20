@@ -33,7 +33,7 @@ namespace SmartBusiness.Employees
             if (input.IsActive.HasValue)
             {
                 query = query.Where(e => e.IsActive == input.IsActive.Value);
-
+                
             }
             var totalCount = await AsyncExecuter.CountAsync(query);
             var employees = await AsyncExecuter.ToListAsync(
