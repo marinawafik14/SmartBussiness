@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { EmployeeService } from '@proxy/src/proxy/employees';
 import type { EmployeeDto, EmployeeFilterDto } from '@proxy/src/proxy/dtos/employees-dtos/models';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-employees',
-  imports: [],
+  imports: [FormsModule, CommonModule],
   templateUrl: './employees.component.html',
   styleUrls: ['./employees.component.scss'],
 })

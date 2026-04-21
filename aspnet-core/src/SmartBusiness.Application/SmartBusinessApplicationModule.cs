@@ -26,12 +26,6 @@ public class SmartBusinessApplicationModule : AbpModule
     {
         context.Services.AddMapperlyObjectMapper<SmartBusinessApplicationModule>();
 
-        //Configure<AbpMapperOptions>(options =>
-        //{
-        //    options.AddProfile<SmartBusinessEmployeeMapper>();
-          
-           
-        //});
     }
 
 }

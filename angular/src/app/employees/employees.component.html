@@ -1,1 +1,19 @@
-<p>employees works!</p>
+<table>
+    <thead>
+<tr >
+    <td>Name</td>
+    <td>Email</td>
+    <td>Phone Number</td>
+    <td>Status</td>
+
+</tr>
+    </thead>
+<tbody>
+<tr *ngFor="let employee of employees">    
+    <td>{{employee.name}}</td>
+    <td>{{employee.email}}</td>
+    <td>{{employee.phone}}</td>
+    <td>{{employee.isActive ? 'Active' : 'Inactive'}}</td>
+    </tr>
+</tbody>
+</table>

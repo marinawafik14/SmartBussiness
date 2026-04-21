@@ -12,7 +12,7 @@ namespace SmartBusiness.Entities.Tasks
         public string Title { get; set; }
         public string Description { get; set; }
         public EnumsEntityies.TaskStatus Status { get; set; }
-        public Guid EmployeeId { get; set; }
+        public Guid? EmployeeId { get; set; }
         public Employee Employee { get; set; }
 
 

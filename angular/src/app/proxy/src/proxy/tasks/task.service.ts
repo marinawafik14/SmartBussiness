@@ -63,6 +63,14 @@ export class TaskService {
     { apiName: this.apiName,...config });
   
 
+  unAssignTask = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TaskItemDto>({
+      method: 'POST',
+      url: `/api/app/task/${id}/un-assign-task`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   updateTask = (id: string, taskDto: UpdateTaskDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, TaskItemDto>({
       method: 'PUT',

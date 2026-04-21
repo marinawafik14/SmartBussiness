@@ -11,8 +11,8 @@ namespace SmartBusiness.Dtos.TasksDto
         public string Title { get; set; }
         public string Description { get; set; }
         public EnumsEntityies.TaskStatus Status { get; set; }
-        public Guid EmployeeId { get; set; }
-        public string EmployeeName { get; set; }
+        public Guid? EmployeeId { get; set; }
+        public string? EmployeeName { get; set; }
 
     }
 

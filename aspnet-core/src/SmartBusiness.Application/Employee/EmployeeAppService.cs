@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Volo.Abp;
 using Volo.Abp.Account;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -38,10 +39,17 @@ namespace SmartBusiness.Employees
             var totalCount = await AsyncExecuter.CountAsync(query);
             var employees = await AsyncExecuter.ToListAsync(
                 query.Skip(input.SkipCount).Take(input.MaxResultCount));
+              var  result = employees.Select(e => new EmployeeDto {
+                Id = e.Id,
+                Name = e.Name,
+                Email = e.Email,
+                Phone = e.Phone,
+                  IsActive = e.IsActive
+              }).ToList();
 
             return new PagedResultDto<EmployeeDto>(
                     totalCount,
-                   ObjectMapper.Map<List<Employee>, List<EmployeeDto>>(employees)
+                   result
                    );
         }
  
@@ -49,20 +57,48 @@ namespace SmartBusiness.Employees
 
         public async Task <EmployeeDto> CreateAsync(CreateUpdateEmployeeDto input )
         {
-            var employee = ObjectMapper.Map<CreateUpdateEmployeeDto, Employee>(input);
+            var employee = new Employee
+            {
+                Name = input.Name,
+                Email = input.Email,
+                Phone = input.Phone
+            };
             await employeeRepo.InsertAsync(employee);
-            return ObjectMapper.Map<Employee, EmployeeDto>(employee);
-           
+ 
+           var result = new EmployeeDto
+            {
+                Id = employee.Id,
+                Name = employee.Name,
+                Email = employee.Email,
+                Phone = employee.Phone,
+                IsActive = (bool)employee.IsActive
+            };
+            return result;
+
 
         }
         public async Task <EmployeeDto> UpdateAsync ( Guid id,CreateUpdateEmployeeDto input)
         {
            
             var employee = await employeeRepo.GetAsync(id);
-            ObjectMapper.Map(input, employee);
-            await employeeRepo.UpdateAsync(employee);
-            return   ObjectMapper.Map<Employee, EmployeeDto>(employee);
+            if (employee == null)
+            {
+                throw new UserFriendlyException("Employee not found");
+            }
+            employee.Name = input.Name;
+            employee.Email = input.Email;
+            employee.Phone = input.Phone;
 
+            await employeeRepo.UpdateAsync(employee);
+            var result = new EmployeeDto
+            {
+                Id = employee.Id,
+                Name = employee.Name,
+                Email = employee.Email,
+                 Phone = employee.Phone,
+                IsActive = (bool)employee.IsActive
+            }; 
+            return result;
 
         }
         public async Task DeleteAsync(Guid id) { 

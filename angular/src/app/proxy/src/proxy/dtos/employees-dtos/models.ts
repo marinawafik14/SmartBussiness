@@ -10,6 +10,8 @@ export interface EmployeeDto {
   id?: string;
   name?: string;
   email?: string;
+  phone?: string;
+  isActive?: boolean | null;
 }
 
 export interface EmployeeFilterDto extends PagedAndSortedResultRequestDto {

@@ -25,8 +25,8 @@ export interface TaskItemDto extends EntityDto<string> {
   title?: string;
   description?: string;
   status?: TaskStatus;
-  employeeId?: string;
-  employeeName?: string;
+  employeeId?: string | null;
+  employeeName?: string | null;
 }
 
 export interface UpdateTaskDto {
