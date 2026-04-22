@@ -23,4 +23,9 @@ namespace SmartBusiness.Dtos.EmployeesDtos
         public string Phone { get; set; }
 
     }
+
+    public class ChangeStatusEmployeeDto
+    {
+        public  bool IsActive { get; set; }
+    }
 }

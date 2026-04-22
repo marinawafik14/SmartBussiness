@@ -1,7 +1,7 @@
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedResultDto } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
-import type { CreateUpdateEmployeeDto, EmployeeDto, EmployeeFilterDto } from '../dtos/employees-dtos/models';
+import type { ChangeStatusEmployeeDto, CreateUpdateEmployeeDto, EmployeeDto, EmployeeFilterDto } from '../dtos/employees-dtos/models';
 
 @Injectable({
   providedIn: 'root',
@@ -9,6 +9,15 @@ import type { CreateUpdateEmployeeDto, EmployeeDto, EmployeeFilterDto } from '..
 export class EmployeeService {
   private restService = inject(RestService);
   apiName = 'Default';
+  
+
+  changeStatusEmployee = (id: string, changeStatus: ChangeStatusEmployeeDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, EmployeeDto>({
+      method: 'POST',
+      url: `/api/app/employee/${id}/change-status-employee`,
+      body: changeStatus,
+    },
+    { apiName: this.apiName,...config });
   
 
   create = (input: CreateUpdateEmployeeDto, config?: Partial<Rest.Config>) =>

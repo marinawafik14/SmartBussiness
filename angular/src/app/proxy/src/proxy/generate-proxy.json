@@ -1433,6 +1433,81 @@
               "remarks": null,
               "description": null,
               "displayName": null
+            },
+            "ChangeStatusEmployeeAsyncByIdAndChangeStatus": {
+              "uniqueName": "ChangeStatusEmployeeAsyncByIdAndChangeStatus",
+              "name": "ChangeStatusEmployeeAsync",
+              "httpMethod": "POST",
+              "url": "api/app/employee/{id}/change-status-employee",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "summary": null,
+                  "description": null,
+                  "displayName": null
+                },
+                {
+                  "name": "changeStatus",
+                  "typeAsString": "SmartBusiness.Dtos.EmployeesDtos.ChangeStatusEmployeeDto, SmartBusiness.Application.Contracts",
+                  "type": "SmartBusiness.Dtos.EmployeesDtos.ChangeStatusEmployeeDto",
+                  "typeSimple": "SmartBusiness.Dtos.EmployeesDtos.ChangeStatusEmployeeDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "summary": null,
+                  "description": null,
+                  "displayName": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": "",
+                  "summary": null,
+                  "description": null,
+                  "displayName": null
+                },
+                {
+                  "nameOnMethod": "changeStatus",
+                  "name": "changeStatus",
+                  "jsonName": null,
+                  "type": "SmartBusiness.Dtos.EmployeesDtos.ChangeStatusEmployeeDto",
+                  "typeSimple": "SmartBusiness.Dtos.EmployeesDtos.ChangeStatusEmployeeDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": "",
+                  "summary": null,
+                  "description": null,
+                  "displayName": null
+                }
+              ],
+              "returnValue": {
+                "type": "SmartBusiness.Dtos.EmployeesDtos.EmployeeDto",
+                "typeSimple": "SmartBusiness.Dtos.EmployeesDtos.EmployeeDto",
+                "summary": null
+              },
+              "allowAnonymous": null,
+              "authorizeDatas": [],
+              "implementFrom": "SmartBusiness.Employees.EmployeeAppService",
+              "summary": null,
+              "remarks": null,
+              "description": null,
+              "displayName": null
             }
           }
         },
@@ -6483,6 +6558,35 @@
     }
   },
   "types": {
+    "SmartBusiness.Dtos.EmployeesDtos.ChangeStatusEmployeeDto": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "IsActive",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null,
+          "isNullable": false,
+          "summary": null,
+          "description": null,
+          "displayName": null
+        }
+      ],
+      "summary": null,
+      "remarks": null,
+      "description": null,
+      "displayName": null
+    },
     "SmartBusiness.Dtos.EmployeesDtos.CreateUpdateEmployeeDto": {
       "baseType": null,
       "isEnum": false,

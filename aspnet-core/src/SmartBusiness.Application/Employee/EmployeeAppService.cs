@@ -44,7 +44,7 @@ namespace SmartBusiness.Employees
                 Name = e.Name,
                 Email = e.Email,
                 Phone = e.Phone,
-                  IsActive = e.IsActive
+                IsActive = e.IsActive ?? false
               }).ToList();
 
             return new PagedResultDto<EmployeeDto>(
@@ -71,7 +71,7 @@ namespace SmartBusiness.Employees
                 Name = employee.Name,
                 Email = employee.Email,
                 Phone = employee.Phone,
-                IsActive = (bool)employee.IsActive
+                IsActive =employee.IsActive ?? false
             };
             return result;
 
@@ -96,7 +96,7 @@ namespace SmartBusiness.Employees
                 Name = employee.Name,
                 Email = employee.Email,
                  Phone = employee.Phone,
-                IsActive = (bool)employee.IsActive
+                IsActive = employee.IsActive ?? false
             }; 
             return result;
 
@@ -106,7 +106,28 @@ namespace SmartBusiness.Employees
            
         }
 
+        public async Task<EmployeeDto> ChangeStatusEmployeeAsync(Guid id, ChangeStatusEmployeeDto changeStatus)
+        {
+            var employee = await employeeRepo.GetAsync(id);
+            if(employee == null)
+            {
+                throw new UserFriendlyException("employee not found");
+            }
+            employee.IsActive = changeStatus.IsActive;
 
+            await employeeRepo.UpdateAsync(employee);
+            return new EmployeeDto
+            {
+                Name = employee.Name,
+                Email = employee.Email,
+                Phone = employee.Phone,
+                IsActive = true,
+
+            };
+
+
+        } 
+        
 
     }
 }

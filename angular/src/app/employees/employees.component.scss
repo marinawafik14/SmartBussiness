@@ -1,0 +1,72 @@
+.employee-page {
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.stat-card {
+  padding: 24px;
+  border-radius: 18px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,.08);
+
+  h6 {
+    opacity: .9;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    margin: 0;
+    font-weight: bold;
+  }
+
+  i {
+    font-size: 34px;
+    opacity: .9;
+  }
+}
+
+.total {
+  background: linear-gradient(135deg,#4f46e5,#6366f1);
+}
+
+.active {
+  background: linear-gradient(135deg,#059669,#10b981);
+}
+
+.inactive {
+  background: linear-gradient(135deg,#dc2626,#ef4444);
+}
+
+.card {
+  border-radius: 18px;
+}
+
+.add-btn {
+  border-radius: 12px;
+  padding: 10px 18px;
+}
+
+.table th {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.table td {
+  font-weight: 500;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+  transition: .3s;
+}
+
+.badge {
+  border-radius: 30px;
+}
+
+.modal-content {
+  border-radius: 18px;
+}

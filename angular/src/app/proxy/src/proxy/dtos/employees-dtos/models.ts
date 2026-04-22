@@ -1,5 +1,9 @@
 import type { PagedAndSortedResultRequestDto } from '@abp/ng.core';
 
+export interface ChangeStatusEmployeeDto {
+  isActive?: boolean;
+}
+
 export interface CreateUpdateEmployeeDto {
   name?: string;
   email?: string;
