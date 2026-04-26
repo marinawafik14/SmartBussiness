@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Tasks } from '@proxy/src/proxy';
 import { TaskFilterDto, TaskItemDto } from '@proxy/src/proxy/dtos/tasks-dto';
-import { TaskStatus } from '@proxy/src/proxy/enums-entityies/task-status.enum';
+import { TaskStatus, taskStatusOptions } from '@proxy/src/proxy/enums-entityies/task-status.enum';
 import { TaskService } from '@proxy/src/proxy/tasks/task.service';
 import { BaseCoreModule } from "@abp/ng.core";
 import { EmployeeService } from '@proxy/src/proxy/employees/employee.service';
@@ -17,10 +17,13 @@ export class TasksComponent implements OnInit {
   tasks: TaskItemDto[] = [];
   dashboardTasks: TaskItemDto[] = [];
   TaskStatus = TaskStatus;
+  taskStatusOptions = taskStatusOptions;
   employees : any[] = [];
+  textSerch : string ='';
   filter: TaskFilterDto = {
     keyword: '',
     employeeId: '',
+    status: undefined,
     skipCount: 0,
     maxResultCount: 10,
   };
@@ -80,6 +83,31 @@ this._employeeService.getList({
 }
 onFilterChange(){
   this.filter.skipCount = 0;
+  this.GetTasks();
+}
+serch(){
+  const searchText = this.textSerch.trim().toLowerCase();
+  if(!searchText) {
+   this.tasks=[...this.dashboardTasks];
+return;
+  }
+  this.tasks = this.tasks.filter(t=> 
+    (t.title?.toLowerCase().includes(searchText) ||
+     t.description?.toLowerCase().includes(searchText) ||
+      t.employeeName?.toLowerCase().includes(searchText) 
+    
+    ));
+}
+resetFilters(){
+  this.textSerch = '';
+  this.filter = {
+    keyword: '',
+    employeeId: '',
+    status: undefined,
+    skipCount: 0,
+    maxResultCount: 10,
+  };
+  this.page = 1;
   this.GetTasks();
 }
 }
