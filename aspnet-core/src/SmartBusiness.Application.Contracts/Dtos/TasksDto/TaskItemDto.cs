@@ -2,10 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 using Volo.Abp.Application.Dtos;
-
 namespace SmartBusiness.Dtos.TasksDto
 {
-    public class TaskItemDto : EntityDto<Guid>
+    public class TaskItemDto : AuditedEntityDto<Guid>
     {
 
         public string Title { get; set; }
@@ -13,6 +12,7 @@ namespace SmartBusiness.Dtos.TasksDto
         public EnumsEntityies.TaskStatus Status { get; set; }
         public Guid? EmployeeId { get; set; }
         public string? EmployeeName { get; set; }
+      
 
     }
 

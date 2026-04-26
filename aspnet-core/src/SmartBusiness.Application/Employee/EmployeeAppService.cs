@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using Volo.Abp;
 using Volo.Abp.Account;
 using Volo.Abp.Application.Dtos;
@@ -23,38 +24,48 @@ namespace SmartBusiness.Employees
             this.employeeRepo = _employeeRepository;
         }
         //[Authorize(EmployeePermisions.View)]
-      public async Task <PagedResultDto<EmployeeDto>>GetListAsync(EmployeeFilterDto input)
+        
+        public async Task<PagedResultDto<EmployeeDto>> GetListAsync(EmployeeFilterDto input)
         {
             var query = await employeeRepo.GetQueryableAsync();
+
+            // Search
             if (!string.IsNullOrWhiteSpace(input.SearchKeyword))
             {
-                query = query.Where(e => e.Name.Contains(input.SearchKeyword) || e.Email.Contains(input.SearchKeyword));
+                query = query.Where(e =>
+                    e.Name.Contains(input.SearchKeyword) ||
+                    e.Email.Contains(input.SearchKeyword));
             }
-            // filter by active
+
+          
             if (input.IsActive.HasValue)
             {
                 query = query.Where(e => e.IsActive == input.IsActive.Value);
-                
             }
+
             var totalCount = await AsyncExecuter.CountAsync(query);
+
+            var skip = input.SkipCount < 0 ? 0 : input.SkipCount;
+            var take = input.MaxResultCount <= 0 ? 10 : input.MaxResultCount;
+
             var employees = await AsyncExecuter.ToListAsync(
-                query.Skip(input.SkipCount).Take(input.MaxResultCount));
-              var  result = employees.Select(e => new EmployeeDto {
+                query
+                .OrderBy(e => e.Name)
+                .Skip(skip)
+                .Take(take)
+            );
+
+            var result = employees.Select(e => new EmployeeDto
+            {
                 Id = e.Id,
                 Name = e.Name,
                 Email = e.Email,
                 Phone = e.Phone,
                 IsActive = e.IsActive ?? false
-              }).ToList();
+            }).ToList();
 
-            return new PagedResultDto<EmployeeDto>(
-                    totalCount,
-                   result
-                   );
+            return new PagedResultDto<EmployeeDto>(totalCount, result);
         }
- 
-        
-
         public async Task <EmployeeDto> CreateAsync(CreateUpdateEmployeeDto input )
         {
             var employee = new Employee
@@ -63,7 +74,7 @@ namespace SmartBusiness.Employees
                 Email = input.Email,
                 Phone = input.Phone
             };
-            await employeeRepo.InsertAsync(employee);
+            await employeeRepo.InsertAsync(employee , autoSave: true);
  
            var result = new EmployeeDto
             {
@@ -89,7 +100,7 @@ namespace SmartBusiness.Employees
             employee.Email = input.Email;
             employee.Phone = input.Phone;
 
-            await employeeRepo.UpdateAsync(employee);
+            await employeeRepo.UpdateAsync(employee, autoSave: true);
             var result = new EmployeeDto
             {
                 Id = employee.Id,
@@ -115,7 +126,8 @@ namespace SmartBusiness.Employees
             }
             employee.IsActive = changeStatus.IsActive;
 
-            await employeeRepo.UpdateAsync(employee);
+            await employeeRepo.UpdateAsync(employee, autoSave: true);
+
             return new EmployeeDto
             {
                 Name = employee.Name,

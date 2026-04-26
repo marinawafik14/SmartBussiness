@@ -5,16 +5,15 @@
         <div class="summary-card__icon">📋</div>
         <div>
           <p>Total Tasks</p>
-          <h2></h2>
+          <h2>{{ totalRecords }}</h2>
         </div>
-        <span class="summary-badge positive">+12%</span>
       </article>
 
       <article class="summary-card">
         <div class="summary-card__icon">🕒</div>
         <div>
           <p>To Do</p>
-          <h2></h2>
+          <h2>{{ GetStatusCount(TaskStatus.ToDo) }}</h2>
         </div>
       </article>
 
@@ -22,15 +21,15 @@
         <div class="summary-card__icon">🚧</div>
         <div>
           <p>In Progress</p>
-          <h2></h2>
+          <h2>{{ GetStatusCount(TaskStatus.InProgress) }}</h2>
         </div>
       </article>
 
       <article class="summary-card">
         <div class="summary-card__icon">✅</div>
         <div>
-          <p>Completed</p>
-          <h2></h2>
+          <p>Done</p>
+          <h2>{{ GetStatusCount(TaskStatus.Done) }}</h2>
         </div>
       </article>
     </section>
@@ -41,11 +40,10 @@
         <input type="text" placeholder="Filter by Task Title..." />
       </div>
       <div class="select-field">
-        <select>
-          <option>All Employees</option>
-          <option>Sarah Chen</option>
-          <option>Jordan Smith</option>
-          <option>Alex Rivera</option>
+        <select [(ngModel)]="filter.employeeId" (change)="onFilterChange()">
+          <option value="">All Employees</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.name }}</option>
+         
         </select>
       </div>
       <div class="select-field">
@@ -70,84 +68,29 @@
             <h2>Active Tasks</h2>
             <p>Overview of open work items</p>
           </div>
-          <a class="view-all">View All</a>
         </div>
 
-        <div class="table-head">
+        <div class="table-head fw-bold">
           <span>Task Title</span>
           <span>Assignee</span>
           <span>Status</span>
           <span>Date Created</span>
         </div>
 
-        <div class="task-row" *ngFor="let task of activeTasks">
+        <div class="task-row" *ngFor="let task of tasks">
           <div>
             <strong>{{ task.title }}</strong>
             <p>{{ task.description }}</p>
           </div>
           <div class="task-person">
-            <span class="avatar">{{ task.assigneeInitials }}</span>
-            <span>{{ task.assignee }}</span>
+            <span>{{ task.employeeName }}</span>
           </div>
           <div>
-            <span class="status-chip {{ task.statusClass }}">{{ task.status }}</span>
+            <span class="status-chip {{ task.statusClass }}">{{ GetStatusText(task.status) }}</span>
           </div>
-          <div>{{ task.date }}</div>
+          <div>{{ task.creationTime | date }}</div>
         </div>
       </section>
-
-      <aside class="sidebar-cards">
-        <section class="task-detail card">
-          <div class="detail-head">
-            <span class="status-pill">In Progress</span>
-            <h3>Homepage Hero Revamp</h3>
-          </div>
-          <p>Redesign the main landing page hero section to include the new product showcase video and interactive value proposition cards. Needs to be fully responsive for mobile.</p>
-
-          <div class="subtasks">
-            <h4>Subtasks</h4>
-            <label class="checkbox-row">
-              <input type="checkbox" checked />
-              <span>Design Wireframes</span>
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" />
-              <span>Implement 3D Canvas</span>
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" />
-              <span>Optimize Video Assets</span>
-            </label>
-          </div>
-
-          <div class="activity-log">
-            <h4>Activity Log</h4>
-            <div class="activity-item">
-              <div>
-                <strong>Jordan Smith</strong>
-                <span>uploaded 2 files</span>
-              </div>
-              <small>2 hours ago</small>
-            </div>
-            <div class="activity-item">
-              <div>
-                <strong>Alex Rivera</strong>
-                <span>moved to "In Progress"</span>
-              </div>
-              <small>Yesterday at 4:12 PM</small>
-            </div>
-            <div class="activity-item">
-              <div>
-                <strong>System</strong>
-                <span>created task</span>
-              </div>
-              <small>Oct 22, 2023</small>
-            </div>
-          </div>
-        </section>
-
-        
-      </aside>
     </section>
   </main>
 </div>

@@ -94,8 +94,18 @@ public class SmartBusinessDbContext :
         {
             b.ToTable("Employees");
             b.ConfigureByConvention();
-            b.Property(n => n.Name).IsRequired();
-            b.Property(e => e.Email).HasMaxLength(150);
+
+            b.Property(x => x.Name)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            b.Property(x => x.Email)
+                .HasMaxLength(150);
+
+            b.Property(x => x.Phone)
+                .HasMaxLength(11);
+
+            b.Property(x => x.IsActive);
 
         });
 

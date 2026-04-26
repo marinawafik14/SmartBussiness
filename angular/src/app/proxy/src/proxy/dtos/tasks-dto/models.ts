@@ -1,5 +1,5 @@
 import type { TaskStatus } from '../../enums-entityies/task-status.enum';
-import type { EntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import type { AuditedEntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 
 export interface AssignTaskDto {
   employeeId?: string;
@@ -21,7 +21,7 @@ export interface TaskFilterDto extends PagedAndSortedResultRequestDto {
   employeeId?: string;
 }
 
-export interface TaskItemDto extends EntityDto<string> {
+export interface TaskItemDto extends AuditedEntityDto<string> {
   title?: string;
   description?: string;
   status?: TaskStatus;

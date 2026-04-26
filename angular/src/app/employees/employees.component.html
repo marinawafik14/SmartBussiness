@@ -44,7 +44,8 @@
         <p class="text-muted mb-0">Professional HR Dashboard</p>
       </div>
 
-      <button class="btn btn-primary add-btn" data-bs-toggle="modal" data-bs-target="#employeeModal">
+      <button class="btn btn-primary add-btn" data-bs-toggle="modal" data-bs-target="#employeeModal"
+        (click)="openAdd()">
         <i class="fa fa-plus me-2"></i> Add Employee
       </button>
 
@@ -56,12 +57,8 @@
     <div class="card-body row g-3">
 
       <div class="col-md-6">
-        <input
-          class="form-control"
-          placeholder="Search employee by name, email or phone"
-          [(ngModel)]="searchText"
-          (input)="search()"
-        />
+        <input class="form-control" placeholder="Search employee by name, email or phone" [(ngModel)]="searchText"
+          (input)="search()" />
       </div>
 
       <div class="col-md-3">
@@ -100,19 +97,20 @@
             <td>{{ employee.phone }}</td>
 
             <td>
-                <button class="btn btn-sm" [ngClass]="employee.isActive ? 'btn-danger' : 'btn-success'"
-                    (click)="changeStatus(employee)">
-                    {{ employee.isActive ? 'Deactivate' : 'Activate' }}
-                </button>
+              <button class="btn btn-sm" [ngClass]="employee.isActive ? 'btn-danger' : 'btn-success'"
+                (click)="changeStatus(employee)">
+                {{ employee.isActive ? 'Deactivate' : 'Activate' }}
+              </button>
             </td>
 
             <td class="text-center">
 
-              <button class="btn btn-sm btn-outline-primary me-2">
+              <button class="btn btn-sm btn-outline-primary me-2" (click)="openEdit(employee)" data-bs-toggle="modal"
+                data-bs-target="#employeeModal">
                 Edit
               </button>
 
-              <button class="btn btn-sm btn-outline-danger">
+              <button class="btn btn-sm btn-outline-danger" (click)="DeleteEmployee(employee)">
                 Delete
               </button>
 
@@ -129,26 +127,52 @@
 
 </div>
 
+<!-- <app-pagination
+   [totalItems]="totalRecords"
+  [currentPage]="page"
+  [pageSize]="filter.maxResultCount"
+  (pageChanged)="pageChange($event)"
+></app-pagination> -->
+<nav class="mt-3">
+  <ul class="pagination justify-content-center">
+
+    <li class="page-item" [class.disabled]="page === 1">
+      <a class="page-link" (click)="page > 1 && pageChange(page - 1)">
+        Previous
+      </a>
+    </li>
+
+    <li class="page-item disabled">
+      <span class="page-link">
+        Page {{ page }}
+      </span>
+    </li>
+
+    <li class="page-item" [class.disabled]="page * filter.maxResultCount >= totalRecords">
+      <a class="page-link" (click)="page * filter.maxResultCount < totalRecords && pageChange(page + 1)">
+        Next
+      </a>
+    </li>
+
+  </ul>
+</nav>
 <!-- Modal -->
 <div class="modal fade" id="employeeModal">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content border-0">
 
       <div class="modal-header">
-        <h5 class="modal-title">Add Employee</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <h5 class="modal-title">
+          {{ isEditMode ? 'Edit Employee' : 'Add Employee' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
 
       <div class="modal-body">
 
-        <input class="form-control mb-3" placeholder="Name" />
-        <input class="form-control mb-3" placeholder="Email" />
-        <input class="form-control mb-3" placeholder="Phone" />
-
-        <select class="form-select">
-          <option>Active</option>
-          <option>Inactive</option>
-        </select>
+        <input class="form-control mb-3" placeholder="Name" [(ngModel)]="employeeModel.name" />
+        <input class="form-control mb-3" placeholder="Email" [(ngModel)]="employeeModel.email" />
+        <input class="form-control mb-3" placeholder="Phone" [(ngModel)]="employeeModel.phone" />
 
       </div>
 
@@ -158,8 +182,8 @@
           Cancel
         </button>
 
-        <button class="btn btn-primary" (click)="saveEmployee()">
-          Add Employee
+        <button class="btn btn-primary" (click)="saveOrUpdate()">
+          {{ isEditMode ? 'Update' : 'Add Employee' }}
         </button>
 
       </div>

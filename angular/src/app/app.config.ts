@@ -6,8 +6,7 @@ import {
 } from '@abp/ng.theme.shared';
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideAnimations } from '@angular/platform-browser/animations';
-
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { appRoutes } from './app.routes';
 import { APP_ROUTE_PROVIDER } from './route.provider';
 import { provideAbpCore, withOptions } from '@abp/ng.core';
@@ -21,6 +20,7 @@ import { provideTenantManagementConfig } from '@abp/ng.tenant-management/config'
 import { provideFeatureManagementConfig } from '@abp/ng.feature-management';
 import { provideThemeLeptonX } from '@abp/ng.theme.lepton-x';
 import { provideSideMenuLayout } from '@abp/ng.theme.lepton-x/layouts';
+import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -40,12 +40,19 @@ export const appConfig: ApplicationConfig = {
     provideIdentityConfig(),
     provideTenantManagementConfig(),
     provideFeatureManagementConfig(),
-    provideAnimations(),
+    provideAnimationsAsync(),
     provideLogo(withEnvironmentOptions(environment)),
     provideAbpThemeShared(
       withValidationBluePrint({
         wrongPassword: 'Please choose 1q2w3E*',
       })
     ),
+ provideToastr({
+  timeOut: 3000,
+  positionClass: 'toast-top-right',
+  preventDuplicates: true,
+  closeButton: true,
+  progressBar: true
+}),
   ],
 };

@@ -6,8 +6,8 @@ using System.Text;
 
 namespace SmartBusiness.Dtos.EmployeesDtos
 {
-    
-    public  class EmployeeDto
+
+    public class EmployeeDto
     {
         public Guid Id { get; set; }
         public string Name { get; set; }
@@ -26,6 +26,6 @@ namespace SmartBusiness.Dtos.EmployeesDtos
 
     public class ChangeStatusEmployeeDto
     {
-        public  bool IsActive { get; set; }
+        public bool IsActive { get; set; }
     }
 }

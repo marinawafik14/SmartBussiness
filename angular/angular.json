@@ -110,10 +110,13 @@
                 "inject": true,
                 "bundleName": "bootstrap-icons"
               },
+              "node_modules/ngx-toastr/toastr.css",
               "src/styles.scss"
+             
             ],
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+             
             ]
           },
           "configurations": {
