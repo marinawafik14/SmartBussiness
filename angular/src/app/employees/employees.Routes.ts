@@ -6,9 +6,6 @@ export const employeesRoutes: Routes = [
     pathMatch: 'full',
     loadComponent: () => import('./employees.component').then(m => m.EmployeesComponent),
   },
-  {
-    path: 'create',
-    loadComponent: () => import('./create-employee/create-employee.component').then(m => m.CreateEmployeeComponent),
-  }
+ 
  
 ];

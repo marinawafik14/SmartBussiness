@@ -9,10 +9,10 @@ export interface ChangeTaskStatusDto {
   status?: TaskStatus;
 }
 
-export interface CreateTaskDto {
+export interface CreateTaskDto extends AuditedEntityDto<string> {
   title?: string;
   description?: string;
-  employeeId?: string;
+  employeeId?: string | null;
 }
 
 export interface TaskFilterDto extends PagedAndSortedResultRequestDto {
@@ -29,9 +29,9 @@ export interface TaskItemDto extends AuditedEntityDto<string> {
   employeeName?: string | null;
 }
 
-export interface UpdateTaskDto {
+export interface UpdateTaskDto extends AuditedEntityDto<string> {
   title?: string;
   description?: string;
   status?: TaskStatus;
-  employeeId?: string;
+  employeeId?: string | null;
 }

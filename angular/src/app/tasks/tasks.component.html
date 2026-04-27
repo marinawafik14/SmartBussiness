@@ -8,8 +8,8 @@
         <p>Track progress, manage assignments, and monitor performance.</p>
       </div>
 
-      <button class="header-btn">
-        + New Task
+      <button class="header-btn add-btn" data-bs-toggle="modal" data-bs-target="#taskModal" (click)="openAdd()">
+       <i class="fa fa-plus me-2"></i> New Task 
       </button>
     </section>
 
@@ -55,12 +55,7 @@
 
       <div class="search-box">
         <span>🔍</span>
-        <input
-          type="text"
-          placeholder="Search task / employee..."
-          [(ngModel)]="textSerch"
-          (input)="serch()"
-        />
+        <input type="text" placeholder="Search task / employee..." [(ngModel)]="textSerch" (input)="serch()" />
       </div>
 
       <div class="filter-box">
@@ -75,10 +70,7 @@
       <div class="filter-box">
         <select [(ngModel)]="filter.status" (change)="onFilterChange()">
           <option [ngValue]="undefined">All Status</option>
-          <option
-            *ngFor="let status of taskStatusOptions"
-            [value]="status.value"
-          >
+          <option *ngFor="let status of taskStatusOptions" [ngValue]="status.value">
             {{ status.key | titlecase }}
           </option>
         </select>
@@ -105,6 +97,7 @@
         <span>Employee</span>
         <span>Status</span>
         <span>Date</span>
+        <span>Action</span>
       </div>
 
       <div class="task-row" *ngFor="let task of tasks">
@@ -115,7 +108,7 @@
         </div>
 
         <div class="employee-name">
-          {{ task.employeeName }}
+          {{ task.employeeName || 'Unassigned' }}
         </div>
 
         <div>
@@ -127,7 +120,11 @@
         <div class="task-date">
           {{ task.creationTime | date:'MMM d, y' }}
         </div>
-
+        <div class="task-actions">
+          <button class="action-btn view">View</button>
+          <button class="action-btn edit" (click)="openEdit(task)" data-bs-toggle="modal" data-bs-target="#taskModal">Edit</button>
+          <button class="action-btn delete" (click)="DeleteTask(task)">Delete</button>
+        </div>
       </div>
 
     </section>
@@ -135,23 +132,52 @@
     <!-- Pagination -->
     <nav class="pagination-wrap">
 
-      <button
-        [disabled]="page === 1"
-        (click)="page > 1 && pageChange(page - 1)"
-      >
+      <button [disabled]="page === 1" (click)="page > 1 && pageChange(page - 1)">
         ← Prev
       </button>
 
       <span>Page {{ page }}</span>
 
-      <button
-        [disabled]="page * filter.maxResultCount >= totalRecords"
-        (click)="page * filter.maxResultCount < totalRecords && pageChange(page + 1)"
-      >
+      <button [disabled]="page * filter.maxResultCount >= totalRecords"
+        (click)="page * filter.maxResultCount < totalRecords && pageChange(page + 1)">
         Next →
       </button>
 
     </nav>
+<!-- Modal -->
+<div class="modal fade" id="taskModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0">
 
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isEditMode ? 'Edit Task' : 'Add Task' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <input class="form-control mb-3" placeholder="Title" [(ngModel)]="taskModel.title" />
+        <input class="form-control mb-3" placeholder="Description" [(ngModel)]="taskModel.description" />
+        <!-- <input class="form-control mb-3" placeholder="Employee" [(ngModel)]="taskModel.employeeId" /> -->
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button class="btn btn-light" data-bs-dismiss="modal">
+          Cancel
+        </button>
+
+        <button class="btn btn-primary" (click)="saveOrUpdate()">
+          {{ isEditMode ? 'Update' : 'Add Task' }}
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
   </main>
 </div>

@@ -88,19 +88,22 @@ namespace SmartBusiness.tasks
 
         public async Task<TaskItemDto> CreateAsync(CreateTaskDto taskDto)
         {
-            var employee = await _employeeRepository.FindAsync(taskDto.EmployeeId);
-
-            if (employee == null)
+            if (taskDto.EmployeeId.HasValue)
             {
-                throw new UserFriendlyException("Employee not found");
-            }
+                var employee = await _employeeRepository.FindAsync(taskDto.EmployeeId.Value);
 
+                if (employee == null)
+                {
+                    throw new UserFriendlyException("Employee not found");
+                }
+            }
             var task = new TaskItem
             {
                 Title = taskDto.Title,
                 Description = taskDto.Description,
-                EmployeeId = employee.Id,
-                Status = EnumsEntityies.TaskStatus.ToDo
+                EmployeeId = taskDto.EmployeeId,
+                Status = EnumsEntityies.TaskStatus.ToDo,
+               
             };
 
            
@@ -113,7 +116,7 @@ namespace SmartBusiness.tasks
                 Description = task.Description,
                 Status = task.Status,
                 EmployeeId = task.EmployeeId,
-                EmployeeName = employee.Name
+                EmployeeName = null
 
             };
                 return taskDtoResult;
@@ -121,13 +124,17 @@ namespace SmartBusiness.tasks
 
         public async Task<TaskItemDto> UpdateTaskAsync(Guid id, UpdateTaskDto taskDto)
         {
-            var task = await _taskRepository.GetAsync(id);
-            var employee = await _employeeRepository.FindAsync(taskDto.EmployeeId);
 
-            
-            if (employee == null)
+            var task = await _taskRepository.GetAsync(id);
+            Employee employee = null;
+            if (taskDto.EmployeeId.HasValue)
             {
-                throw new UserFriendlyException("Employee not found");
+                employee = await _employeeRepository.FindAsync(taskDto.EmployeeId.Value);
+
+                if (employee == null)
+                {
+                    throw new UserFriendlyException("Employee not found");
+                }
             }
 
             task.Title = taskDto.Title;
@@ -143,7 +150,7 @@ namespace SmartBusiness.tasks
                 Description = task.Description,
                 Status = task.Status,
                 EmployeeId = task.EmployeeId,
-                EmployeeName = employee.Name
+                EmployeeName = task.Employee?.Name
             }; 
             return taskDtoResult;
 

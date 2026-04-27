@@ -17,19 +17,19 @@ namespace SmartBusiness.Dtos.TasksDto
     }
 
 
-    public class CreateTaskDto
+    public class CreateTaskDto : AuditedEntityDto<Guid>
     {
         public string Title { get; set; }
         public string Description { get; set; }
-        public Guid EmployeeId { get; set; }
+        public Guid? EmployeeId { get; set; }
     }
 
 
-    public class UpdateTaskDto
+    public class UpdateTaskDto : AuditedEntityDto<Guid>
     {
         public string Title { get; set; }
         public string Description { get; set; }
         public EnumsEntityies.TaskStatus Status { get; set; }
-        public Guid EmployeeId { get; set; }
+        public Guid? EmployeeId { get; set; }
     } 
 }
